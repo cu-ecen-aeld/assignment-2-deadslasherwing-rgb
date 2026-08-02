@@ -18,5 +18,15 @@ void test_validate_my_username()
      * TODO: Replace the line below with your code here as described above to verify your /conf/username.txt 
      * config file and my_username() functions are setup properly
      */
-    TEST_ASSERT_TRUE_MESSAGE(false,"AESD students, please fix me!");
+    // 1. Get the hardcoded username from autotest-validate.c
+    const char *hardcoded_username = my_username();
+
+    // 2. Allocate and read username from the config file
+    char *conf_username = malloc_username_from_conf_file();
+
+    // 3. Verify that both strings are equal using Unity assertion
+    TEST_ASSERT_EQUAL_STRING_MESSAGE(hardcoded_username, conf_username, "Username from my_username() does not match username.txt");
+
+    // Free the dynamically allocated memory from malloc_username_from_conf_file()
+    free(conf_username);
 }
